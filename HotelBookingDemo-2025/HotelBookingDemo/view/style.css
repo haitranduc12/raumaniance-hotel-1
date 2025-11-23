@@ -1,0 +1,505 @@
+/* --- Biến màu và cài đặt chung --- */
+:root {
+    --primary-blue: #3498db;
+    --primary-blue-darker: #2980b9;
+    --dark-slate: #2c3e50;
+    --light-gray-bg: #f4f6f9;
+    --text-dark: #333;
+    --border-light: #dddddd;
+    --white: #ffffff;
+    --error-red: #e74c3c;
+}
+
+/* --- Cài đặt chung --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-gray-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--white);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 30px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--dark-slate);
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-blue);
+}
+
+/* Lớp cơ sở cho các nút */
+.btn {
+    margin-left: 15px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-outline { /* Nút viền */
+    background-color: transparent;
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary { /* Nút nền */
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-darker);
+    border-color: var(--primary-blue-darker);
+}
+
+.user-info span {
+    margin-right: 15px;
+    color: var(--text-dark);
+}
+
+.user-info .account-link, .user-info .logout-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+/* --- Trang chủ --- */
+.hero {
+    height: 60vh; /* Chiều cao bằng 60% chiều cao của màn hình */
+    max-height: 550px; /* Chiều cao tối đa để không quá lớn */
+    min-height: 300px; /* Chiều cao tối thiểu */
+    width: 100%;
+    overflow: hidden; /* Ẩn phần ảnh bị cắt */
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cắt ảnh để vừa với container mà không làm méo */
+    object-position: center; /* Căn giữa ảnh trong khung */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2em;
+    color: var(--dark-slate);
+    margin-bottom: 40px;
+}
+
+.section-title-left {
+    text-align: left;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.intro img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.why-choose-us {
+    margin-bottom: 50px;
+}
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.reason {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--primary-blue);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.reason:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.reason h4 {
+    font-size: 1.3em;
+    color: var(--dark-slate);
+}
+
+.rooms-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.room-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.room-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.room-info h3 {
+    margin-top: 0;
+    color: var(--dark-slate);
+}
+
+.btn-book {
+    display: inline-block;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-book:hover {
+    background-color: var(--primary-blue-darker);
+}
+
+/* --- Form (Đăng nhập, Đăng ký, Đặt phòng) --- */
+.auth-container, .order-page-container, .account-container {
+    max-width: 1100px; /* Tăng chiều rộng để chứa 2 cột */
+    margin: 50px auto;
+    padding: 30px;
+}
+
+/* Chỉ áp dụng nền và bóng cho các container không phải trang order */
+.auth-container, .account-container {
+    max-width: 800px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-container h1, .order-form-container h1, .account-container h1 {
+    text-align: center;
+    color: var(--dark-slate);
+}
+
+.form-intro-text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+/* Style cho input không cho phép chỉnh sửa */
+.form-group input:read-only {
+    background-color: #f0f0f0;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-blue-darker);
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-link a {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* --- Trang Đặt Phòng (order.php) --- */
+.order-page-container {
+    display: grid;
+    grid-template-columns: 1fr 400px; /* Cột form linh hoạt, cột tóm tắt cố định */
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.order-form-container {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-group-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.order-summary-container {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: sticky; /* Giữ tóm tắt ở vị trí khi cuộn */
+    top: 100px; /* Khoảng cách từ header */
+}
+
+.order-summary-container h2 {
+    margin-top: 0;
+    text-align: center;
+    color: var(--dark-slate);
+}
+
+.room-image-summary {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.order-summary-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.price-details p {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.price-details hr {
+    border: 0;
+    border-top: 1px solid var(--border-light);
+    margin: 15px 0;
+}
+
+.total-price strong {
+    font-size: 1.3em;
+    color: var(--primary-blue);
+}
+
+/* --- Trang Hóa Đơn (hoadon.php) --- */
+.invoice-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-top: 5px solid var(--primary-blue);
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.invoice-header h1 {
+    color: var(--dark-slate);
+    margin: 0;
+}
+
+.invoice-header p {
+    font-size: 1.1em;
+    color: #555;
+}
+
+.customer-details, .booking-details {
+    margin-bottom: 30px;
+}
+
+.customer-details h3, .booking-details h3 {
+    color: var(--dark-slate);
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.invoice-table th, .invoice-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.invoice-table th {
+    width: 40%;
+    font-weight: 600;
+}
+
+.invoice-total th, .invoice-total td {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--dark-slate);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--dark-slate);
+    color: #bdc3c7;
+    padding: 40px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 20px;
+}
+
+.footer-section h4 {
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.footer-section a {
+    color: #bdc3c7;
+    text-decoration: none;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--primary-blue);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #34495e;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .order-page-container {
+        grid-template-columns: 1fr; /* Chuyển về 1 cột */
+    }
+
+    .hero {
+        height: 40vh; /* Giảm chiều cao banner trên màn hình nhỏ */
+    }
+}
